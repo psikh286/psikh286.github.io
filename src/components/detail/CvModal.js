@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 
 const CvModal = ({ src, onClose }) => {
     useEffect(() => {
@@ -7,7 +8,7 @@ const CvModal = ({ src, onClose }) => {
         return () => document.removeEventListener('keydown', onKey);
     }, [onClose]);
 
-    return (
+    return createPortal(
         <div className="cv-modal" onClick={onClose}>
             <div className="cv-modal__inner" onClick={e => e.stopPropagation()}>
                 <div className="cv-modal__header">
@@ -18,7 +19,8 @@ const CvModal = ({ src, onClose }) => {
                 </div>
                 <iframe src={src} className="cv-modal__frame" title="CV Preview" />
             </div>
-        </div>
+        </div>,
+        document.body
     );
 };
 

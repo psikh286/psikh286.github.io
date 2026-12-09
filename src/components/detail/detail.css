@@ -187,3 +187,13 @@
     width: 100%;
     background: #fff;
 }
+
+@media (max-width: 768px) {
+    .cv-modal__inner {
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+        border-radius: 0;
+        border: none;
+    }
+}
