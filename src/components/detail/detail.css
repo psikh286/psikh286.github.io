@@ -6,6 +6,11 @@
     height: 100vh;
 }
 
+@keyframes detail-fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 .detail__content {
     padding: 24px 28px;
     flex: 1;
@@ -16,12 +21,14 @@
     font-weight: 900;
     color: var(--orange);
     margin: 0;
+    animation: detail-fade-in 0.3s ease-out both;
 }
 
 .detail__studio {
     font-size: 13px;
     color: var(--text-secondary);
     margin-top: 4px;
+    animation: detail-fade-in 0.3s ease-out 0.05s both;
 }
 
 .detail__tags {
@@ -29,6 +36,7 @@
     gap: 6px;
     flex-wrap: wrap;
     margin-top: 12px;
+    animation: detail-fade-in 0.3s ease-out 0.1s both;
 }
 
 .detail__description {
@@ -36,6 +44,7 @@
     color: var(--text-primary);
     line-height: 1.65;
     margin-top: 16px;
+    animation: detail-fade-in 0.3s ease-out 0.15s both;
 }
 
 .detail__section-label {
@@ -45,18 +54,21 @@
     letter-spacing: 1px;
     margin-top: 20px;
     margin-bottom: 8px;
+    animation: detail-fade-in 0.3s ease-out 0.2s both;
 }
 
 .detail__contributions {
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
+    animation: detail-fade-in 0.3s ease-out 0.25s both;
 }
 
 .detail__links {
     display: flex;
     gap: 16px;
     margin-top: 20px;
+    animation: detail-fade-in 0.3s ease-out 0.3s both;
 }
 
 .detail__link {

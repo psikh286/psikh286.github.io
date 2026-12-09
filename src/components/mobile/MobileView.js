@@ -101,7 +101,7 @@ const MobileView = ({ sections, flatList, selectedIndex, onSelect }) => {
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
             >
-                <DetailPanel project={flatList[selectedIndex]} />
+                <DetailPanel key={selectedIndex} project={flatList[selectedIndex]} />
             </div>
         </div>
     );

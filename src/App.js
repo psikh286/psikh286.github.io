@@ -47,7 +47,7 @@ function App() {
                     selectedIndex={selectedIndex}
                     onSelect={setSelectedIndex}
                 />
-                <DetailPanel project={selected} />
+                <DetailPanel key={selectedIndex} project={selected} />
             </div>
         </div>
     );
