@@ -111,3 +111,79 @@
 .detail__link--primary:hover {
     color: #ff9f33;
 }
+
+.cv-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: detail-fade-in 0.2s ease-out;
+}
+
+.cv-modal__inner {
+    width: 90vw;
+    max-width: 800px;
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #1a1a1a;
+    border: 1px solid var(--border);
+}
+
+.cv-modal__header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 12px;
+    background: #111;
+    border-bottom: 1px solid var(--border);
+}
+
+.cv-modal__download {
+    font-size: 12px;
+    font-family: inherit;
+    color: var(--orange);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.cv-modal__download::before {
+    content: '[';
+    opacity: 0.35;
+}
+
+.cv-modal__download::after {
+    content: ']';
+    opacity: 0.35;
+}
+
+.cv-modal__download:hover {
+    color: #ff9f33;
+}
+
+.cv-modal__close {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 4px;
+}
+
+.cv-modal__close:hover {
+    color: #fff;
+}
+
+.cv-modal__frame {
+    flex: 1;
+    border: none;
+    width: 100%;
+    background: #fff;
+}

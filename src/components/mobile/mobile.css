@@ -48,12 +48,15 @@
     color: var(--text-primary);
     height: 22px;
     padding: 0 10px;
+    background: none;
     border: 1px solid var(--text-secondary);
     border-radius: 4px;
+    cursor: pointer;
     display: flex;
     align-items: center;
     line-height: 1;
     box-sizing: border-box;
+    font-family: inherit;
 }
 
 .mobile__nav {

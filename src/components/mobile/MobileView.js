@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import './mobile.css'
 import DetailPanel from '../detail/DetailPanel'
+import CvModal from '../detail/CvModal'
 import resume from '../../img/AlanBerberov_CV.pdf'
 import gitHub from '../../img/linkLogos/github.svg'
 import linkedIn from '../../img/linkLogos/linkedin.svg'
@@ -10,6 +11,7 @@ import email from '../../img/linkLogos/email.svg'
 const MobileView = ({ sections, flatList, selectedIndex, onSelect }) => {
     const touchStart = useRef(null);
     const [swiping, setSwiping] = useState(false);
+    const [showCv, setShowCv] = useState(false);
 
     const handleTouchStart = (e) => {
         touchStart.current = e.touches[0].clientX;
@@ -81,11 +83,12 @@ const MobileView = ({ sections, flatList, selectedIndex, onSelect }) => {
                     <a href="https://psikh286.itch.io/" target="_blank" rel="noreferrer">
                         <img src={itch} alt="itch.io" />
                     </a>
-                    <a href={resume} className="mobile__cv" target="_blank" download="AlanBerberov_CV.pdf" rel="noreferrer">
+                    <button className="mobile__cv" onClick={() => setShowCv(true)}>
                         CV
-                    </a>
+                    </button>
                 </div>
             </div>
+            {showCv && <CvModal src={resume} onClose={() => setShowCv(false)} />}
 
             <div className="mobile__nav">
                 <span className="mobile__section-label">{getSectionForIndex(selectedIndex)}</span>

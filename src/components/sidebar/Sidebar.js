@@ -5,11 +5,13 @@ import gitHub from '../../img/linkLogos/github.svg'
 import linkedIn from '../../img/linkLogos/linkedin.svg'
 import itch from '../../img/linkLogos/itch-io.svg'
 import email from '../../img/linkLogos/email.svg'
+import CvModal from '../detail/CvModal'
 
 const COLLAPSED_COUNT = 2;
 
 const Sidebar = ({ sections, flatList, selectedIndex, onSelect }) => {
     const [expandedSections, setExpandedSections] = useState({});
+    const [showCv, setShowCv] = useState(false);
     let globalIndex = 0;
 
     const toggleSection = (name) => {
@@ -34,11 +36,12 @@ const Sidebar = ({ sections, flatList, selectedIndex, onSelect }) => {
                     <a href="https://psikh286.itch.io/" target="_blank" rel="noreferrer">
                         <img src={itch} alt="itch.io" />
                     </a>
-                    <a href={resume} className="sidebar__cv" target="_blank" download="AlanBerberov_CV.pdf" rel="noreferrer">
+                    <button className="sidebar__cv" onClick={() => setShowCv(true)}>
                         CV
-                    </a>
+                    </button>
                 </div>
             </div>
+            {showCv && <CvModal src={resume} onClose={() => setShowCv(false)} />}
 
             <div className="sidebar__list">
                 {sections.map(section => {
