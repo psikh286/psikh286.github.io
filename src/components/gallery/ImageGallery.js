@@ -1,9 +1,10 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import './gallery.css'
 
 const ImageGallery = ({ images }) => {
     const [current, setCurrent] = useState(0);
     const [fullscreen, setFullscreen] = useState(false);
+    const touchStart = useRef(null);
 
     useEffect(() => {
         setCurrent(0);
@@ -23,12 +24,26 @@ const ImageGallery = ({ images }) => {
         return () => window.removeEventListener('keydown', handleKey);
     }, [fullscreen, prev, next]);
 
+    const handleTouchStart = (e) => { touchStart.current = e.touches[0].clientX; };
+    const handleTouchEnd = (e) => {
+        if (touchStart.current === null) return;
+        const diff = touchStart.current - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 60) { diff > 0 ? next() : prev(); }
+        touchStart.current = null;
+    };
+
     if (!images || images.length === 0) return null;
 
     return (
         <>
             <div className="gallery">
-                <div className="gallery__main" onClick={() => setFullscreen(true)} style={{ cursor: 'pointer' }}>
+                <div
+                    className="gallery__main"
+                    onClick={() => setFullscreen(true)}
+                    style={{ cursor: 'pointer' }}
+                    onTouchStart={handleTouchStart}
+                    onTouchEnd={handleTouchEnd}
+                >
                     <img src={images[current]} alt="" className="gallery__image" />
                     {images.length > 1 && (
                         <>
@@ -53,7 +68,12 @@ const ImageGallery = ({ images }) => {
             </div>
 
             {fullscreen && (
-                <div className="gallery__modal" onClick={() => setFullscreen(false)}>
+                <div
+                    className="gallery__modal"
+                    onClick={() => setFullscreen(false)}
+                    onTouchStart={handleTouchStart}
+                    onTouchEnd={handleTouchEnd}
+                >
                     <button className="gallery__modal-close" onClick={() => setFullscreen(false)}>&times;</button>
                     <img src={images[current]} alt="" className="gallery__modal-image" onClick={(e) => e.stopPropagation()} />
                     {images.length > 1 && (

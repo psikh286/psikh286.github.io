@@ -48,19 +48,25 @@ import geneticsImage1 from '../img/inher/Inher_1.png'
 import wa0 from '../img/webArchitect/wa_0.png'
 import wa1 from '../img/webArchitect/wa_1.png'
 import wa2 from '../img/webArchitect/wa_2.png'
-import wa3 from '../img/webArchitect/wa_3.png'
-import wa4 from '../img/webArchitect/wa_4.png'
 
-import ci0 from '../img/corruptIt/ci_0.png'
+import ci0 from '../img/corruptIt/ci_1.webp'
+import ci1 from '../img/corruptIt/ci_2.webp'
+import ci2 from '../img/corruptIt/ci_3.webp'
+import ci3 from '../img/corruptIt/ci_4.webp'
 
-import dotd0 from '../img/deckOfTheDeep/dotd_0.png'
+import dotd0 from '../img/deckOfTheDeep/dotd_1.webp'
+import dotd1 from '../img/deckOfTheDeep/dotd_2.webp'
+import dotd2 from '../img/deckOfTheDeep/dotd_3.webp'
+import dotd3 from '../img/deckOfTheDeep/dotd_4.webp'
 
 import ub0 from '../img/unskippableBeats/ub_0.png'
 import ub1 from '../img/unskippableBeats/ub_1.jpg'
 import ub2 from '../img/unskippableBeats/ub_2.png'
 
-import mn0 from '../img/mountNeverest/mn_0.png'
-import mn1 from '../img/mountNeverest/mn_1.jpg'
+import mn0 from '../img/mountNeverest/mn_2.webp'
+import mn1 from '../img/mountNeverest/mn_3.webp'
+import mn2 from '../img/mountNeverest/mn_4.webp'
+import mn3 from '../img/mountNeverest/mn_5.webp'
 
 import sokoHeader from '../img/soko/soko_header.jpg'
 import sokoCover from '../img/soko/soko_cover.webp'
@@ -127,6 +133,7 @@ const professional = [
 const studentProjects = [
     {
         title: "Party Chaos",
+        semester: "2nd/3rd",
         engine: "Unity",
         lang: "C#",
         description: "Local multiplayer party game supporting 2-8 players with a bunch of fun minigames. A \"Pass the Controller\" type game.",
@@ -140,6 +147,7 @@ const studentProjects = [
     },
     {
         title: "Tribe Sim",
+        semester: "4th",
         engine: "Unity",
         lang: "C#",
         description: "A simulation where agents adapt to their surroundings — finding food, water, exploring, reproducing, and passing genes to offspring.",
@@ -153,6 +161,7 @@ const studentProjects = [
     },
     {
         title: "Sound of the Road",
+        semester: "4th",
         engine: "Unity",
         lang: "C#",
         description: "Casual car controls, a radio, and a low-poly, colorful, post-apocalyptic world. Custom physics car controller without simulating actual wheels.",
@@ -165,6 +174,7 @@ const studentProjects = [
     },
     {
         title: "End of the World",
+        semester: "2nd",
         engine: "Unity",
         lang: "C#",
         description: "Made in under 8 hours. Spot planets of allies and enemies, make quick decisions and don't forget small details.",
@@ -178,6 +188,7 @@ const studentProjects = [
     },
     {
         title: "Parkour Demo",
+        semester: "3rd",
         engine: "Unreal",
         lang: "Blueprints",
         description: "First experience in Unreal Engine — a parkour movement demo with wall running, sliding, air dash, and more.",
@@ -190,6 +201,7 @@ const studentProjects = [
     },
     {
         title: "Gravity Game",
+        semester: "2nd",
         engine: "Unity",
         lang: "C#",
         description: "A 2D platformer with the ability to change gravity. The core mechanic is faked by rotating the entire level around the player.",
@@ -203,6 +215,7 @@ const studentProjects = [
     },
     {
         title: "Slimy",
+        semester: "2nd",
         engine: "Unity",
         lang: "C#",
         description: "A small puzzle/adventure game with world progression. It only takes one input to play.",
@@ -216,6 +229,7 @@ const studentProjects = [
     },
     {
         title: "Mendelian Genetics",
+        semester: "4th",
         engine: "Unity",
         lang: "C#",
         description: "An experiment with simple inheritance patterns, designed to be designer-friendly through the Unity inspector. Modular and expandable.",
@@ -228,6 +242,7 @@ const studentProjects = [
     },
     {
         title: "Crafting Game",
+        semester: "2nd",
         engine: "Unity",
         lang: "C#",
         description: "A high-pace crafting game that becomes messy quickly. Craft required items while new materials pop up every second.",
@@ -248,6 +263,7 @@ const gameJams = [
         lang: "C#",
         jam: "Mini Jame Gam #40",
         duration: "58h",
+        teamSize: 1,
         description: "A rhythm game where you shoot and move on the beat to stop goblins trying to explode your turret.",
         contributions: [],
         cover: null,
@@ -262,10 +278,11 @@ const gameJams = [
         lang: "C#",
         jam: "Micro Jam 048",
         duration: "48h",
+        teamSize: 1,
         description: "Don't let the building collapse — a tiny spider's threads hold the fate of an entire city.",
         contributions: [],
         cover: null,
-        images: [wa0, wa1, wa2, wa3, wa4],
+        images: [wa0, wa1, wa2],
         links: {
             itch: "https://psikh286.itch.io/web-architect"
         }
@@ -276,10 +293,11 @@ const gameJams = [
         lang: "C#",
         jam: "Puls Game Jam 2025",
         duration: "48h",
+        teamSize: 1,
         description: "Complete a retro puzzle game on a virtual old PC by downgrading, corrupting, and breaking things.",
         contributions: [],
         cover: null,
-        images: [ci0],
+        images: [ci0, ci1, ci2, ci3],
         links: {
             itch: "https://psikh286.itch.io/corrupt-it"
         }
@@ -290,10 +308,11 @@ const gameJams = [
         lang: "C#",
         jam: "GMTK 2023",
         duration: "48h",
+        teamSize: 5,
         description: "Play as the mountain and knock off climbers using abilities. Roles reversed.",
         contributions: [],
         cover: null,
-        images: [mn0, mn1],
+        images: [mn0, mn1, mn2, mn3],
         links: {
             itch: "https://nayanbhat.itch.io/mount-neverest"
         }
@@ -303,10 +322,12 @@ const gameJams = [
         engine: "Unity",
         lang: "C#",
         jam: "Mini Jam 179",
+        duration: "72h",
+        teamSize: 2,
         description: "A shooter game made for Mini Jam 179: Energy.",
         contributions: [],
         cover: null,
-        images: [dotd0],
+        images: [dotd0, dotd1, dotd2, dotd3],
         links: {
             itch: "https://psikh286.itch.io/deck-of-the-deep"
         }

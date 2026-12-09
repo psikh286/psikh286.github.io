@@ -14,13 +14,19 @@ const DetailPanel = ({ project }) => {
                 {project.studio && (
                     <p className="detail__studio">{project.studio}</p>
                 )}
+                {project.jam && (
+                    <p className="detail__studio">{project.jam}</p>
+                )}
+                {project.semester && (
+                    <p className="detail__studio">{project.semester} semester</p>
+                )}
 
                 <div className="detail__tags">
                     <span className="tag tag--engine">{project.engine}</span>
                     <span className="tag tag--lang">{project.lang}</span>
                     {project.period && <span className="tag">{project.period}</span>}
-                    {project.jam && <span className="tag tag--jam">{project.jam}</span>}
                     {project.duration && <span className="tag">{project.duration}</span>}
+                    {project.teamSize && <span className="tag">{project.teamSize === 1 ? 'Solo' : `Team of ${project.teamSize}`}</span>}
                 </div>
 
                 <p className="detail__description">{project.description}</p>

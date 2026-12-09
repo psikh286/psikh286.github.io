@@ -1,7 +1,6 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import './mobile.css'
 import DetailPanel from '../detail/DetailPanel'
-import CvModal from '../detail/CvModal'
 import resume from '../../img/AlanBerberov_CV.pdf'
 import gitHub from '../../img/linkLogos/github.svg'
 import linkedIn from '../../img/linkLogos/linkedin.svg'
@@ -10,19 +9,27 @@ import email from '../../img/linkLogos/email.svg'
 
 const MobileView = ({ sections, flatList, selectedIndex, onSelect }) => {
     const touchStart = useRef(null);
-    const [swiping, setSwiping] = useState(false);
-    const [showCv, setShowCv] = useState(false);
+    const [hasSwiped, setHasSwiped] = useState(false);
+    const [showHint, setShowHint] = useState(true);
+
+    useEffect(() => {
+        if (hasSwiped) { setShowHint(false); return; }
+        const t1 = setTimeout(() => setShowHint(false), 3000);
+        const t2 = setTimeout(() => setShowHint(true), 10000);
+        return () => { clearTimeout(t1); clearTimeout(t2); };
+    }, [hasSwiped]);
 
     const handleTouchStart = (e) => {
+        if (e.target.closest('.gallery__modal') || e.target.closest('.gallery__thumbs')) return;
         touchStart.current = e.touches[0].clientX;
-        setSwiping(false);
     };
 
     const handleTouchEnd = (e) => {
         if (touchStart.current === null) return;
         const diff = touchStart.current - e.changedTouches[0].clientX;
         if (Math.abs(diff) > 60) {
-            setSwiping(true);
+            setHasSwiped(true);
+            setShowHint(false);
             if (diff > 0 && selectedIndex < flatList.length - 1) {
                 onSelect(selectedIndex + 1);
             } else if (diff < 0 && selectedIndex > 0) {
@@ -83,20 +90,32 @@ const MobileView = ({ sections, flatList, selectedIndex, onSelect }) => {
                     <a href="https://psikh286.itch.io/" target="_blank" rel="noreferrer">
                         <img src={itch} alt="itch.io" />
                     </a>
-                    <button className="mobile__cv" onClick={() => setShowCv(true)}>
+                    <a href={resume} target="_blank" rel="noreferrer" className="mobile__cv">
                         CV
-                    </button>
+                    </a>
                 </div>
             </div>
-            {showCv && <CvModal src={resume} onClose={() => setShowCv(false)} />}
 
             <div className="mobile__nav">
-                <span className="mobile__section-label">{getSectionForIndex(selectedIndex)}</span>
-                <div className="mobile__dots">{buildDots()}</div>
-            </div>
-
-            <div className="mobile__swipe-hint">
-                <span>&larr;</span> swipe to browse <span>&rarr;</span>
+                <button
+                    className="mobile__nav-arrow"
+                    onClick={() => selectedIndex > 0 && onSelect(selectedIndex - 1)}
+                    disabled={selectedIndex === 0}
+                >&#8592;</button>
+                <div className="mobile__nav-center">
+                    <span className={`mobile__swipe-hint ${showHint ? 'mobile__swipe-hint--visible' : ''}`}>
+                        swipe to browse
+                    </span>
+                    <div className={`mobile__nav-info ${showHint ? '' : 'mobile__nav-info--visible'}`}>
+                        <span className="mobile__section-label">{getSectionForIndex(selectedIndex)}</span>
+                        <div className="mobile__dots">{buildDots()}</div>
+                    </div>
+                </div>
+                <button
+                    className="mobile__nav-arrow"
+                    onClick={() => selectedIndex < flatList.length - 1 && onSelect(selectedIndex + 1)}
+                    disabled={selectedIndex === flatList.length - 1}
+                >&#8594;</button>
             </div>
 
             <div

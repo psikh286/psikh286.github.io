@@ -63,6 +63,7 @@ const Sidebar = ({ sections, flatList, selectedIndex, onSelect }) => {
                                     {item.engine}
                                     {item.studio ? ` · ${item.studio}` : ''}
                                     {item.jam ? ` · ${item.jam}` : ''}
+                                    {item.semester ? ` · ${item.semester} sem` : ''}
                                 </span>
                             </button>
                         );
